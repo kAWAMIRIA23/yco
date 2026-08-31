@@ -1,0 +1,45 @@
+# ---------------------------------------------------------------------------
+# Torch MUST come from exactly ONE index. Mixing a CPU-only wheel with a CUDA
+# wheel (or two different CUDA builds) is the usual cause of
+# "WinError 1114: DLL initialization routine failed loading torch\lib\c10.dll"
+# on Windows. CPU-only is pinned below as the safe, always-installable default.
+#
+#   pip install -r requirements.txt
+#
+# For CUDA 12.1 instead, comment out the two CPU lines and the --extra-index-url
+# above them, then uncomment the CUDA block. Reinstall into a *clean* venv --
+# `pip install` over an existing torch of the other flavour leaves stale DLLs
+# behind and reproduces the same crash.
+# ---------------------------------------------------------------------------
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.13.0+cpu
+torchvision==0.28.0+cpu
+
+# --- CUDA alternative (mutually exclusive with the CPU block above) ---
+# Replace /whl/cpu with the CUDA channel matching your driver (e.g. /whl/cu124)
+# and drop the "+cpu" local version tags for the "+cu124" ones. Do this in a
+# fresh venv, never on top of an existing CPU install.
+# --extra-index-url https://download.pytorch.org/whl/cu124
+# torch==2.13.0+cu124
+# torchvision==0.28.0+cu124
+
+# Detection
+ultralytics>=8.1.0        # YOLOv10/YOLOv8 torch backend (config.INFERENCE_BACKEND == "torch")
+onnxruntime>=1.18.0       # CPUExecutionProvider ONNX backend (config.INFERENCE_BACKEND == "onnx")
+
+# Recognition (CVLFace backbones are loaded from Hugging Face Hub at runtime)
+transformers>=4.40.0
+huggingface_hub>=0.23.0
+# Required by CVLFace's remote modeling code (wrapper.py / models/iresnet):
+omegaconf>=2.3.0
+fvcore>=0.1.5
+
+# Vision / numerics
+opencv-python>=4.9.0
+numpy>=1.26.0
+
+# UI
+PyQt5>=5.15.9
+
+# Packaging
+pyinstaller>=6.3.0

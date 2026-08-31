@@ -1,0 +1,18 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Training artifacts (large, regenerable, machine-specific)
+training/datasets/
+training/runs/
+training/output/
+
+# Model weights too large for GitHub (>100MB limit)
+*.onnx
